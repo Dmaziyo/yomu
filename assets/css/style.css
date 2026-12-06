@@ -61,14 +61,16 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  overflow-x: clip;
+  /* hidden 而不是 clip：iOS 16 以下和部分微信内核不认 clip，会横向滚 */
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
+  min-height: 100vh;
   min-height: 100svh;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  display: flex;
+  flex-direction: column;
   background-color: var(--canvas);
   background-image:
     radial-gradient(52rem 30rem at 84% -12%, rgba(255, 157, 54, 0.22), transparent 62%),
@@ -286,10 +288,17 @@ button {
 
 
 /* ----------------------------------------------------------------- hero */
-.hero {
+/* main 吃掉剩余高度；内容比视口高时它照样撑开，不会被压扁或重叠页脚 */
+main {
+  flex: 1 0 auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+}
+
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
   padding-block: clamp(10px, 2.4svh, 30px);
 }
 
@@ -301,6 +310,8 @@ button {
     "body";
   align-items: start;
   gap: clamp(16px, 2.6svh, 26px);
+  /* 有余量时垂直居中；没余量时自动塌回 0，不会把顶部推到屏幕外 */
+  margin-block: auto;
 }
 
 .hero-head {
@@ -313,7 +324,7 @@ button {
   grid-area: body;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 760px) {
   .hero-grid {
     grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
     grid-template-areas:
@@ -329,6 +340,12 @@ button {
   }
   .hero-body {
     align-self: start;
+  }
+}
+
+@media (min-width: 760px) and (max-width: 899px) {
+  .stage {
+    --phone-h: min(56svh, 460px);
   }
 }
 
@@ -487,11 +504,11 @@ button {
 
 .device {
   position: relative;
-  aspect-ratio: 0.4745;
 }
 
 .device-back {
   height: calc(var(--phone-h) * 0.73);
+  width: calc(var(--phone-h) * 0.73 * 0.4745);
   padding: 5px;
   margin-right: clamp(-64px, -4.2vw, -26px);
   border-radius: clamp(22px, 2.4vw, 32px);
@@ -510,6 +527,7 @@ button {
 
 .device-front {
   height: var(--phone-h);
+  width: calc(var(--phone-h) * 0.4745);
   padding: 7px;
   border-radius: clamp(28px, 3vw, 42px);
   background: linear-gradient(155deg, #2a2019, #0c0805 62%);
@@ -574,15 +592,16 @@ button {
   }
 }
 
-/* 小屏：手机框换成一条横向的浮窗特写，视频只露出浮窗那一截 */
-@media (max-width: 899px) {
+/* 手机：单栏，竖屏手机框放在标题和功能之间 */
+@media (max-width: 759px) {
   /* 竖屏手机框：和桌面同一套构图，只是缩到一屏放得下 */
   .stage {
     width: 100%;
-    --phone-h: min(36svh, 312px);
+    --phone-h: clamp(240px, 44svh, 330px);
   }
   .device-back {
     height: calc(var(--phone-h) * 0.72);
+    width: calc(var(--phone-h) * 0.72 * 0.4745);
     padding: 4px;
     margin-right: -16px;
     border-radius: 20px;
@@ -680,6 +699,7 @@ button {
 /* ---------------------------------------------------------------- sheet */
 .sheet {
   width: min(480px, calc(100vw - 28px));
+  max-height: calc(100vh - 40px);
   max-height: calc(100svh - 40px);
   padding: clamp(20px, 3vw, 30px);
   border: 1px solid var(--line);
@@ -773,7 +793,7 @@ button {
 
 
 /* -------------------------------------------------------- short screens */
-@media (max-height: 640px) and (min-width: 900px) {
+@media (max-height: 640px) and (min-width: 760px) {
   .features {
     gap: 8px 20px;
     margin-top: 14px;
@@ -783,19 +803,6 @@ button {
   }
   .hero-title {
     margin-top: 10px;
-  }
-}
-
-@media (max-height: 820px) and (max-width: 899px) {
-  .device-front,
-  .stage {
-    display: none;
-  }
-}
-
-@media (max-height: 560px) {
-  .hero-lead {
-    display: none;
   }
 }
 
