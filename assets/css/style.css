@@ -576,31 +576,42 @@ button {
 
 /* 小屏：手机框换成一条横向的浮窗特写，视频只露出浮窗那一截 */
 @media (max-width: 899px) {
+  /* 竖屏手机框：和桌面同一套构图，只是缩到一屏放得下 */
   .stage {
     width: 100%;
+    --phone-h: min(36svh, 312px);
   }
   .device-back {
-    display: none;
+    height: calc(var(--phone-h) * 0.72);
+    padding: 4px;
+    margin-right: -16px;
+    border-radius: 20px;
+  }
+  .device-back img {
+    border-radius: 17px;
   }
   .device-front {
-    width: min(100%, 430px);
-    height: auto;
-    aspect-ratio: 5 / 4;
-    padding: 6px;
-    border-radius: 20px;
+    height: var(--phone-h);
+    padding: 5px;
+    border-radius: 26px;
     box-shadow: var(--shadow-m), 0 0 0 1px rgba(30, 24, 20, 0.08);
     animation: none;
   }
   .device-screen {
-    border-radius: 15px;
+    border-radius: calc(26px - 5px);
   }
-  .demo-video {
-    width: 100%;
-    height: auto;
-    object-position: top center;
+  .video-toggle {
+    left: 7px;
+    bottom: 7px;
+    width: 22px;
+    height: 22px;
+  }
+  .video-toggle .icon {
+    width: 9px;
+    height: 9px;
   }
   .stage-glow {
-    inset: -6% -6%;
+    inset: -18% -24%;
   }
 
   /* 小屏收紧一档，让一屏装得下 */
