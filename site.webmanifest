@@ -1,0 +1,26 @@
+{
+  "name": "yomu \u00b7 \u60ac\u6d6e\u63d0\u8bcd\u5668",
+  "short_name": "yomu",
+  "description": "Android \u4e0a\u7684\u60ac\u6d6e\u63d0\u8bcd\u5668\u3002\u4f60\u5ff5\u5230\u54ea\u4e00\u884c\uff0c\u5b83\u5c31\u628a\u54ea\u4e00\u884c\u9012\u5230\u4f60\u89c6\u7ebf\u505c\u4f4f\u7684\u5730\u65b9\u3002",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/yomu/",
+  "scope": "/yomu/",
+  "display": "browser",
+  "background_color": "#f7f2ea",
+  "theme_color": "#f7f2ea",
+  "icons": [
+    {
+      "src": "assets/img/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

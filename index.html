@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>yomu · 悬浮提词器，你念它跟</title>
+    <meta
+      name="description"
+      content="yomu 是 Android 上的悬浮提词器。台词浮在录制画面之上，你念到哪一行，它就把哪一行递到视线停住的地方。识别在本机完成，不联网、不上传。"
+    />
+    <meta name="theme-color" content="#f7f2ea" />
+    <link rel="canonical" href="https://dmaziyo.github.io/yomu/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://dmaziyo.github.io/yomu/" />
+    <link rel="alternate" hreflang="x-default" href="https://dmaziyo.github.io/yomu/" />
+    <!-- 加英文时：复制出 en/index.html，在两边各补一条 hreflang="en" 的 alternate -->
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="yomu" />
+    <meta property="og:title" content="yomu · 悬浮提词，智能跟随" />
+    <meta
+      property="og:description"
+      content="台词浮在录制画面之上，念到哪跟到哪。语音识别在本机完成，不联网、不上传。"
+    />
+    <meta property="og:image" content="https://dmaziyo.github.io/yomu/assets/img/og-yomu.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://dmaziyo.github.io/yomu/" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="assets/img/favicon-64.png" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <link
+      rel="preload"
+      href="assets/fonts/outfit-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="assets/img/overlay-poster.webp" as="image" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <script>
+      // 站点配置。统计默认关闭，打开时只上报匿名事件，不落 Cookie、不带用户标识。
+      window.YOMU_SITE = {
+        analytics: {
+          // provider: "none" | "umami" | "ga4" | "plausible"
+          provider: "none",
+          umami: { websiteId: "", src: "https://cloud.umami.is/script.js" },
+          ga4: { measurementId: "" },
+          plausible: { domain: "dmaziyo.github.io" },
+        },
+      };
+    </script>
+    <script src="assets/js/analytics.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+
+  <body>
+    <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="i-move" viewBox="0 0 24 24">
+        <path d="M5 9 2 12l3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20" />
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0Z" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-languages" viewBox="0 0 24 24">
+        <path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6" />
+      </symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="16" height="16" rx="2" />
+        <rect x="9" y="9" width="6" height="6" />
+        <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2" />
+      </symbol>
+      <symbol id="i-wifi-off" viewBox="0 0 24 24">
+        <path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.24-2.76M2 8.82a15 15 0 0 1 4.17-2.65M10.66 5c4.01-.36 8.14.9 11.34 3.76M16.85 11.25a10 10 0 0 1 2.22 1.68M12 20h.01" />
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24">
+        <path d="M12 5v14M19 12l-7 7-7-7" />
+      </symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M7 7h10v10" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M6 3l14 9-14 9V3Z" />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <path d="M14 4v16M7 4v16" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="4" y="10" width="16" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path
+          d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49l-.01-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 2.5-.34c.85 0 1.7.12 2.5.34 1.9-1.33 2.74-1.05 2.74-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.35 4.8-4.58 5.05.36.32.68.94.68 1.89l-.01 2.8c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"
+        />
+      </symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">跳到主内容</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#top" aria-label="yomu 首页">
+          <img
+            src="assets/img/app-icon-192.png"
+            width="34"
+            height="34"
+            alt="yomu 图标：趴在题词板后的黑猫"
+          />
+          <span class="brand-name">yomu</span>
+        </a>
+
+        <div class="header-right">
+          <a
+            class="header-icon-link"
+            href="https://github.com/Dmaziyo/yomu"
+            rel="noopener"
+            aria-label="GitHub 仓库"
+            data-track="header_github"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
+          </a>
+          <a
+            class="btn btn-dark btn-sm"
+            href="https://github.com/Dmaziyo/yomu/releases/latest/download/yomu-1.0.apk"
+            data-track="apk_download_header"
+            rel="noopener"
+          >
+            下载 APK
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="shell hero-grid">
+          <div class="hero-head">
+            <p class="eyebrow">
+              <span class="dot" aria-hidden="true"></span>
+              Android 版已发布 · v1.0
+            </p>
+
+            <h1 class="hero-title">
+              悬浮提词，<br />
+              <span class="mark">智能跟随。<span class="mark-bar" aria-hidden="true"></span></span>
+            </h1>
+
+            <p class="hero-lead">
+              台词浮在录制画面之上，念到哪跟到哪。识别在这台手机上完成，不联网，也不上传。
+            </p>
+          </div>
+
+          <div class="stage" aria-label="yomu 在手机上的效果">
+            <div class="stage-glow" aria-hidden="true"></div>
+
+            <div class="device device-back" aria-hidden="true">
+              <img
+                src="assets/img/screen-home.webp"
+                alt=""
+                width="760"
+                height="1600"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="device device-front">
+              <div class="device-screen">
+                <video
+                  class="demo-video"
+                  poster="assets/img/overlay-poster.webp"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-label="演示：画面之上，yomu 浮窗里的台词随着朗读逐行往前递"
+                >
+                  <source src="assets/video/overlay-demo.mp4" type="video/mp4" />
+                </video>
+                <button class="video-toggle" type="button" data-video-toggle aria-label="暂停演示">
+                  <svg class="icon" aria-hidden="true"><use href="#i-pause" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-body">
+            <ul class="features">
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-move" /></svg>
+                <div>
+                  <h2>悬浮提词</h2>
+                  <p>台词窗盖在录制器之上</p>
+                </div>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-eye" /></svg>
+                <div>
+                  <h2>智能跟随</h2>
+                  <p>念到哪一行，哪行才亮</p>
+                </div>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-languages" /></svg>
+                <div>
+                  <h2>支持中英文</h2>
+                  <p>中英台词都能对齐</p>
+                </div>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-cpu" /></svg>
+                <div>
+                  <h2>模型本地</h2>
+                  <p>语音模型装在这台手机上</p>
+                </div>
+              </li>
+              <li class="feature-wide">
+                <svg class="icon" aria-hidden="true"><use href="#i-wifi-off" /></svg>
+                <div>
+                  <h2>无需联网</h2>
+                  <p>飞行模式也能念完一整场</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="hero-actions">
+              <a
+                class="btn btn-brand btn-lg"
+                href="https://github.com/Dmaziyo/yomu/releases/latest/download/yomu-1.0.apk"
+                data-track="apk_download_hero"
+                rel="noopener"
+              >
+                下载 Android 版
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg>
+              </a>
+              <button class="btn btn-ghost" type="button" data-open-install>
+                安装说明
+              </button>
+            </div>
+
+            <p class="hero-meta">Android 13 及以上 · arm64 · 约 200 MB · 免费</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <p class="footer-copy">© 2026 yomu · 読む · 你念，它跟</p>
+        <nav class="footer-nav" aria-label="链接">
+          <a href="https://github.com/Dmaziyo/yomu/releases" rel="noopener" data-track="footer_releases"
+            >更新记录</a
+          >
+          <a href="https://github.com/Dmaziyo/yomu" rel="noopener" data-track="footer_github">源码</a>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog class="sheet" id="install" aria-labelledby="install-title">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="install-title">装到手机上</h2>
+        <button class="sheet-close" type="button" data-close-install aria-label="关闭">
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+
+      <ol class="sheet-steps">
+        <li>
+          <span class="sheet-num">1</span>
+          <p>点「下载 Android 版」，等 APK 下完。</p>
+        </li>
+        <li>
+          <span class="sheet-num">2</span>
+          <p>
+            打开文件时若提示「未知来源」，允许浏览器安装。Android 13
+            起还要先在应用详情里点「允许授予受限权限」，否则无障碍开关一直是灰的。
+          </p>
+        </li>
+        <li>
+          <span class="sheet-num">3</span>
+          <p>装完打开 yomu，按引导开启「yomu 收音浮窗」无障碍服务，再回首页点「开始」。</p>
+        </li>
+      </ol>
+
+      <p class="sheet-note">
+        <svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>
+        浮窗要盖在相机之上，Android 只把这种能力交给无障碍类服务。它只负责显示浮窗与收音电平，不读取屏幕内容，也不模拟点击。
+      </p>
+
+      <p class="sheet-hash">
+        SHA-256
+        <code>0c7b014dd1671db3b5e7de8a05d69732a9f1a0e076bb27affb407cfea323abd8</code>
+      </p>
+
+      <a
+        class="sheet-link"
+        href="https://github.com/Dmaziyo/yomu/releases"
+        rel="noopener"
+        data-track="sheet_releases"
+      >
+        在 GitHub 上看发布记录
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
+      </a>
+    </dialog>
+  </body>
+</html>
