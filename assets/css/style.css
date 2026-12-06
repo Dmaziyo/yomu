@@ -363,6 +363,12 @@ button {
   text-wrap: balance;
 }
 
+/* 読む 用日文字形，别被中文字体接管 */
+.hero-title .jp {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP",
+    "Meiryo", var(--font-display);
+}
+
 .mark {
   position: relative;
   display: inline-block;
