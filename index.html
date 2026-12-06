@@ -41,7 +41,7 @@
       crossorigin
     />
     <link rel="preload" href="assets/img/overlay-poster.webp" as="image" />
-    <link rel="stylesheet" href="assets/css/style.css?v=2" />
+    <link rel="stylesheet" href="assets/css/style.css?v=3" />
 
     <script>
       // 站点配置。统计默认关闭，打开时只上报匿名事件，不落 Cookie、不带用户标识。
@@ -58,8 +58,8 @@
         },
       };
     </script>
-    <script src="assets/js/analytics.js?v=2" defer></script>
-    <script src="assets/js/main.js?v=2" defer></script>
+    <script src="assets/js/analytics.js?v=3" defer></script>
+    <script src="assets/js/main.js?v=3" defer></script>
   </head>
 
   <body>
@@ -79,14 +79,8 @@
         <rect x="9" y="9" width="6" height="6" />
         <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2" />
       </symbol>
-      <symbol id="i-wifi-off" viewBox="0 0 24 24">
-        <path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.24-2.76M2 8.82a15 15 0 0 1 4.17-2.65M10.66 5c4.01-.36 8.14.9 11.34 3.76M16.85 11.25a10 10 0 0 1 2.22 1.68M12 20h.01" />
-      </symbol>
       <symbol id="i-arrow-down" viewBox="0 0 24 24">
         <path d="M12 5v14M19 12l-7 7-7-7" />
-      </symbol>
-      <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
-        <path d="M7 17 17 7M7 7h10v10" />
       </symbol>
       <symbol id="i-play" viewBox="0 0 24 24">
         <path d="M6 3l14 9-14 9V3Z" />
@@ -97,11 +91,6 @@
       <symbol id="i-lock" viewBox="0 0 24 24">
         <rect x="4" y="10" width="16" height="11" rx="2" />
         <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-      </symbol>
-      <symbol id="i-github" viewBox="0 0 24 24">
-        <path
-          d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49l-.01-1.72c-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.4 9.4 0 0 1 2.5-.34c.85 0 1.7.12 2.5.34 1.9-1.33 2.74-1.05 2.74-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.93-2.35 4.8-4.58 5.05.36.32.68.94.68 1.89l-.01 2.8c0 .27.18.59.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"
-        />
       </symbol>
     </svg>
 
@@ -118,26 +107,6 @@
           />
           <span class="brand-name">yomu</span>
         </a>
-
-        <div class="header-right">
-          <a
-            class="header-icon-link"
-            href="https://github.com/Dmaziyo/yomu"
-            rel="noopener"
-            aria-label="GitHub 仓库"
-            data-track="header_github"
-          >
-            <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
-          </a>
-          <a
-            class="btn btn-dark btn-sm"
-            href="https://github.com/Dmaziyo/yomu/releases/latest/download/yomu-1.0.apk"
-            data-track="apk_download_header"
-            rel="noopener"
-          >
-            下载 APK
-          </a>
-        </div>
       </div>
     </header>
 
@@ -229,16 +198,7 @@
                 </span>
                 <div>
                   <h2>模型本地</h2>
-                  <p>识别模型在设备上运行</p>
-                </div>
-              </li>
-              <li class="feature-wide">
-                <span class="feature-icon">
-                  <svg class="icon" aria-hidden="true"><use href="#i-wifi-off" /></svg>
-                </span>
-                <div>
-                  <h2>无需联网</h2>
-                  <p>离线也能正常使用</p>
+                  <p>识别模型在设备上运行，离线也能用</p>
                 </div>
               </li>
             </ul>
@@ -267,12 +227,6 @@
     <footer class="site-footer">
       <div class="shell footer-inner">
         <p class="footer-copy">© 2026 yomu · 読む · 你念，它跟</p>
-        <nav class="footer-nav" aria-label="链接">
-          <a href="https://github.com/Dmaziyo/yomu/releases" rel="noopener" data-track="footer_releases"
-            >更新记录</a
-          >
-          <a href="https://github.com/Dmaziyo/yomu" rel="noopener" data-track="footer_github">源码</a>
-        </nav>
       </div>
     </footer>
 
@@ -306,21 +260,6 @@
         <svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg>
         浮窗要盖在相机之上，Android 只把这种能力交给无障碍类服务。它只负责显示浮窗与收音电平，不读取屏幕内容，也不模拟点击。
       </p>
-
-      <p class="sheet-hash">
-        SHA-256
-        <code>0c7b014dd1671db3b5e7de8a05d69732a9f1a0e076bb27affb407cfea323abd8</code>
-      </p>
-
-      <a
-        class="sheet-link"
-        href="https://github.com/Dmaziyo/yomu/releases"
-        rel="noopener"
-        data-track="sheet_releases"
-      >
-        在 GitHub 上看发布记录
-        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
-      </a>
     </dialog>
   </body>
 </html>
