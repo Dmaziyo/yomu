@@ -428,36 +428,45 @@ button {
 .features {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(11px, 1.8svh, 20px) clamp(14px, 1.8vw, 26px);
-  margin-top: clamp(16px, 2.8svh, 32px);
+  gap: clamp(12px, 1.9svh, 20px) clamp(16px, 1.8vw, 28px);
+  margin-top: clamp(16px, 2.8svh, 30px);
 }
 
 .features li {
   display: grid;
-  grid-template-columns: 17px minmax(0, 1fr);
-  gap: 9px;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 11px;
   align-items: start;
 }
 
-.features .icon {
-  width: 16px;
-  height: 16px;
-  margin-top: 2px;
+.feature-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: rgba(255, 157, 54, 0.16);
   color: var(--brand-ink);
+}
+
+.feature-icon .icon {
+  width: 17px;
+  height: 17px;
   stroke-width: 1.8;
 }
 
 .features h2 {
-  font-size: 14px;
+  margin-top: 5px;
+  font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.35;
 }
 
 .features p {
-  margin-top: 1px;
+  margin-top: 2px;
   font-size: 12.5px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--ink-3);
 }
 
@@ -640,6 +649,26 @@ button {
   .features {
     gap: 10px 14px;
     margin-top: 14px;
+  }
+  .features li {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 9px;
+  }
+  .feature-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+  }
+  .feature-icon .icon {
+    width: 15px;
+    height: 15px;
+  }
+  .features h2 {
+    margin-top: 3px;
+    font-size: 13.5px;
+  }
+  .features p {
+    font-size: 12px;
   }
   .hero-actions {
     margin-top: 14px;

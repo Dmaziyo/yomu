@@ -41,7 +41,7 @@
       crossorigin
     />
     <link rel="preload" href="assets/img/overlay-poster.webp" as="image" />
-    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/style.css?v=2" />
 
     <script>
       // 站点配置。统计默认关闭，打开时只上报匿名事件，不落 Cookie、不带用户标识。
@@ -58,8 +58,8 @@
         },
       };
     </script>
-    <script src="assets/js/analytics.js" defer></script>
-    <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/analytics.js?v=2" defer></script>
+    <script src="assets/js/main.js?v=2" defer></script>
   </head>
 
   <body>
@@ -197,38 +197,48 @@
           <div class="hero-body">
             <ul class="features">
               <li>
-                <svg class="icon" aria-hidden="true"><use href="#i-move" /></svg>
+                <span class="feature-icon">
+                  <svg class="icon" aria-hidden="true"><use href="#i-move" /></svg>
+                </span>
                 <div>
                   <h2>悬浮提词</h2>
-                  <p>台词窗盖在录制器之上</p>
+                  <p>台词窗悬浮在屏幕上，可拖动缩放</p>
                 </div>
               </li>
               <li>
-                <svg class="icon" aria-hidden="true"><use href="#i-eye" /></svg>
+                <span class="feature-icon">
+                  <svg class="icon" aria-hidden="true"><use href="#i-eye" /></svg>
+                </span>
                 <div>
                   <h2>智能跟随</h2>
-                  <p>念到哪一行，哪行才亮</p>
+                  <p>台词自动跟随，不必手动翻页</p>
                 </div>
               </li>
               <li>
-                <svg class="icon" aria-hidden="true"><use href="#i-languages" /></svg>
+                <span class="feature-icon">
+                  <svg class="icon" aria-hidden="true"><use href="#i-languages" /></svg>
+                </span>
                 <div>
                   <h2>支持中英文</h2>
-                  <p>中英台词都能对齐</p>
+                  <p>中文与英文台词都能识别</p>
                 </div>
               </li>
               <li>
-                <svg class="icon" aria-hidden="true"><use href="#i-cpu" /></svg>
+                <span class="feature-icon">
+                  <svg class="icon" aria-hidden="true"><use href="#i-cpu" /></svg>
+                </span>
                 <div>
                   <h2>模型本地</h2>
-                  <p>语音模型装在这台手机上</p>
+                  <p>识别模型在设备上运行</p>
                 </div>
               </li>
               <li class="feature-wide">
-                <svg class="icon" aria-hidden="true"><use href="#i-wifi-off" /></svg>
+                <span class="feature-icon">
+                  <svg class="icon" aria-hidden="true"><use href="#i-wifi-off" /></svg>
+                </span>
                 <div>
                   <h2>无需联网</h2>
-                  <p>飞行模式也能念完一整场</p>
+                  <p>离线也能正常使用</p>
                 </div>
               </li>
             </ul>
